@@ -1,0 +1,4 @@
+<FilesMatch "^(lib|webauthn)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
