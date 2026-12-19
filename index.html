@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Làng Nghề Số</title>
+<meta name="claude:search" content="Trang chủ website Dữ Liệu & Giao Thương Làng Nghề Số, giới thiệu năm làng nghề thủ công Hà Nội: lụa, gốm, mộc, nón lá và khảm trai. Người xem đọc hồ sơ từng làng với số liệu có ghi nguồn, 30 nhiệm vụ làng nghề theo 5 lĩnh vực, mục đích dự án và cách tham gia. Giao diện xanh lam men gốm và đỏ sơn mài, có hình minh hoạ năm sản phẩm.">
+<meta name="description" content="Làng Nghề Số – Số hoá tinh hoa, kết nối giao thương. Dự án lưu giữ, quảng bá và kết nối giao thương cho làng nghề Việt Nam.">
+<meta property="og:title" content="Làng Nghề Số – Số hoá tinh hoa, kết nối giao thương">
+<meta property="og:description" content="Lưu giữ, quảng bá và kết nối giao thương cho làng nghề Việt Nam. Bắt đầu từ lụa Vạn Phúc, gốm Bát Tràng, mộc Cần Kiệm, nón Chuông và khảm trai Chuyên Mỹ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1522);--ink:light-dark(#141a2a,#eef1f7);--mute:light-dark(#4a5368,#aab3c6);
+--blue:#1e3f94;--blue2:light-dark(#e9eefa,#18223a);--red:#c8372d;--line:light-dark(#dde2ee,#2a3550);--card:light-dark(#f6f8fc,#151d30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:21px;line-height:1.25}
+p{max-width:68ch}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+header .w{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--red) 19% 100%);display:block}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:15px}
+nav a:hover,nav a:focus-visible{background:#ffffff22;outline:none}
+.hero{background:var(--blue);color:#fff;padding:40px 0 56px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,54px)}
+.hero .en{color:#c9d5f5;font-size:18px;margin:-6px 0 18px}
+.hero p{font-size:17px;color:#e6ecfb}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700}
+.btn.o{background:transparent;border:2px solid #ffffff88}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.art svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}.art{order:-1}nav{margin-left:0;width:100%;padding-bottom:6px}}
+section{padding:64px 0}
+.lead{font-size:18px;color:var(--mute)}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:28px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.goals div{background:var(--bg);padding:22px}
+.goals b{display:block;font-size:20px;color:var(--blue);margin-bottom:4px}
+:root[data-theme=dark] .goals b{color:#8fa9ee}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .goals b{color:#8fa9ee}}
+.villages{background:var(--blue2)}
+.vlist{display:grid;gap:22px;margin-top:28px}
+.v{background:var(--bg);border-radius:16px;display:grid;grid-template-columns:200px minmax(0,1fr);overflow:hidden;border:1px solid var(--line)}
+.v .pic{background:var(--c);display:grid;place-items:center;padding:18px}
+.v .pic svg{width:100%;max-width:150px;height:auto}
+.v .body{padding:24px 26px}
+.v .where{color:var(--mute);font-size:15px;margin:-4px 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0}
+.stats div{font-size:14px;color:var(--mute);line-height:1.3}
+.stats b{display:block;font-size:26px;color:var(--ink);font-weight:800}
+.src{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;margin-bottom:10px}
+.tag.s{background:#7a8399}
+@media(max-width:640px){.v{grid-template-columns:minmax(0,1fr)}.v .pic{padding:14px}.v .pic svg{max-width:110px}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--line)}
+ul{padding-left:1.2em}li{margin:.35em 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:26px}
+.steps div{border-top:5px solid var(--line);padding-top:12px}
+.steps div.now{border-color:var(--red)}
+.steps small{color:var(--mute)}
+.join{background:var(--red);color:#fff}
+.join .box{background:#ffffff14;border-color:#ffffff33}
+.join p{color:#fff}
+.motto{font-size:clamp(24px,3.4vw,34px);font-weight:800;margin-top:32px}
+.nvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:26px}
+.nvg{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card)}
+details.more{margin-top:18px}details.more summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:flex;align-items:center}
+.nvg.dig{border:2px solid var(--red)}
+.nvg ul{list-style:none;padding:0;margin:0}
+.nvg li{position:relative;padding-left:40px;margin:10px 0;font-size:15px}
+.nvg li b{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}
+.nvg li.hl{font-weight:700}.nvg li.hl b{background:var(--red)}
+footer{background:#0d1630;color:#c5cde0;padding:36px 0;font-size:14px}
+footer .w{display:grid;gap:10px}
+footer a{color:#fff}
+.note{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#top"><i></i>Làng Nghề Số</a>
+<nav>
+<a href="#lang-nghe">Làng nghề</a>
+<a href="#du-an">Về dự án</a>
+<a href="#ket-noi">Kết nối & giao thương</a>
+<a href="#nhiem-vu">Số hoá</a>
+<a href="#de-an">Đề án</a>
+<a href="#chung-tay">Chung tay</a>
+<a href="chinh-sach-du-lieu.html">Chính sách dữ liệu</a>
+</nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="w">
+<div>
+<h1>Số hoá tinh hoa, kết nối giao thương.</h1>
+<p class="en">Digitizing heritage, connecting trade.</p>
+<p>Mỗi làng nghề là một kho báu được cha ông gìn giữ qua hàng trăm năm. <b>Dữ Liệu &amp; Giao Thương Làng Nghề Số</b> (gọi tắt: Làng Nghề Số) là ngôi nhà chung trên mạng của các làng nghề Việt Nam: nơi lưu giữ tư liệu, giới thiệu nghệ nhân, nối các làng với nhau và đưa sản phẩm đến tay người mua trong nước và quốc tế.</p>
+<div class="btns"><a class="btn" href="#lang-nghe">Xem năm làng nghề</a><a class="btn o" href="#chung-tay">Cùng chung tay</a></div>
+</div>
+<div class="art" aria-label="Năm sản phẩm làng nghề: lụa, gốm, mộc, nón lá, khảm trai">
+<svg viewBox="0 0 560 360" role="img">
+<title>Lụa, gốm, nón lá, đồ mộc và hộp khảm trai</title>
+<rect x="0" y="300" width="560" height="60" rx="14" fill="#17337c"/>
+<!-- silk -->
+<path d="M30 300 C30 200 60 120 100 90 C140 120 120 220 150 300Z" fill="#c8372d"/>
+<path d="M100 90 C120 140 110 230 150 300" stroke="#f3b3a8" stroke-width="4" fill="none"/>
+<path d="M48 240 C70 230 95 236 120 228" stroke="#f3b3a8" stroke-width="3" fill="none"/>
+<text x="90" y="335" fill="#fff" font-size="16" text-anchor="middle" font-family="Be Vietnam Pro">Lụa</text>
+<!-- vase -->
+<path d="M200 300 C170 260 175 210 205 190 L205 165 C195 160 195 150 205 148 L255 148 C265 150 265 160 255 165 L255 190 C285 210 290 260 260 300Z" fill="#fff"/>
+<path d="M196 230 C215 215 245 245 266 228" stroke="#1e3f94" stroke-width="5" fill="none"/>
+<circle cx="230" cy="262" r="11" fill="none" stroke="#1e3f94" stroke-width="4"/>
+<text x="230" y="335" fill="#fff" font-size="16" text-anchor="middle" font-family="Be Vietnam Pro">Gốm</text>
+<!-- non -->
+<path d="M290 110 L390 180 L190 180Z" transform="translate(40 0)" fill="#e9c97a"/>
+<path d="M330 110 L430 180" stroke="#b9934a" stroke-width="2"/>
+<path d="M300 152 L390 152 M285 166 L410 166" stroke="#b9934a" stroke-width="2"/>
+<text x="330" y="100" fill="#fff" font-size="16" text-anchor="middle" font-family="Be Vietnam Pro">Nón lá</text>
+<!-- stool -->
+<rect x="300" y="220" width="110" height="18" rx="4" fill="#a8693a"/>
+<rect x="310" y="238" width="12" height="62" fill="#8a542c"/>
+<rect x="388" y="238" width="12" height="62" fill="#8a542c"/>
+<rect x="318" y="270" width="74" height="8" fill="#8a542c"/>
+<text x="355" y="335" fill="#fff" font-size="16" text-anchor="middle" font-family="Be Vietnam Pro">Mộc</text>
+<!-- inlay box -->
+<rect x="438" y="214" width="100" height="86" rx="8" fill="#1a1410"/>
+<rect x="438" y="214" width="100" height="18" rx="6" fill="#2a201a"/>
+<g fill="#eef3ff" opacity=".95"><circle cx="488" cy="266" r="7"/><ellipse cx="488" cy="248" rx="5" ry="9"/><ellipse cx="488" cy="284" rx="5" ry="9"/><ellipse cx="470" cy="266" rx="9" ry="5"/><ellipse cx="506" cy="266" rx="9" ry="5"/></g>
+<text x="488" y="335" fill="#fff" font-size="16" text-anchor="middle" font-family="Be Vietnam Pro">Khảm trai</text>
+</svg>
+</div>
+</div></div>
+
+<section id="du-an"><div class="w">
+<h2>Một dự án vì làng nghề</h2>
+<p class="lead">Làng Nghề Số do ông Phạm Khánh Tùng, Trưởng phòng Nghiên cứu và Thực nghiệm 16 của Viện Nghiên cứu, Tư vấn Kiến trúc và Bảo tồn Phát triển Làng nghề và là một người con làng lụa Vạn Phúc, khởi xướng để hỗ trợ Viện về làng nghề số. Dự án tự bỏ kinh phí, cùng các chuyên gia cộng tác về kiến trúc, quy hoạch, bảo tồn di sản, công nghệ thông tin và thương mại, nhằm giúp đỡ bà con các làng nghề.</p>
+<p>Làng nghề giỏi làm ra sản phẩm, nhưng còn thiếu cách để người khác biết đến mình. Nhiều cơ sở chưa có trang web, sản phẩm chưa có mã truy xuất, tư liệu về nghề nằm rải rác trong trí nhớ các cụ và trong vài tấm ảnh cũ. Khi các cụ nghệ nhân già đi, nhiều bí quyết có nguy cơ mất theo.</p>
+<p>Làng Nghề Số không đại diện cho hiệp hội hay chính quyền địa phương nào. Một phần tư liệu được tham khảo từ website của Viện, có ghi nguồn. Chúng tôi mong được hợp tác với các hiệp hội, chính quyền và nhà khoa học trên tinh thần tự nguyện, minh bạch.</p>
+<div class="goals">
+<div><b>Lưu giữ</b>Ghi chép, chụp ảnh, quay phim về nghề, nghệ nhân, kỹ thuật và lịch sử từng làng.</div>
+<div><b>Quảng bá</b>Giới thiệu làng nghề đẹp, đúng và hấp dẫn bằng tiếng Việt và tiếng Anh.</div>
+<div><b>Kết nối</b>Nối các làng với nhau, với hiệp hội, nhà thiết kế, nhà trường và du khách.</div>
+<div><b>Giao thương</b>Giúp bà con bán sản phẩm trực tiếp, minh bạch, đúng giá trị.</div>
+<div><b>Xuất khẩu</b>Chuẩn bị hồ sơ, tiêu chuẩn và kênh để sản phẩm đi ra thế giới.</div>
+</div>
+<div class="box" style="margin-top:28px"><h3>Nguyên tắc về số liệu</h3>
+<p style="margin:0">Mọi số liệu trên Làng Nghề Số đều ghi rõ nguồn và chỉ lấy từ hai nơi: báo cáo, thống kê chính thống của cơ quan nhà nước và báo chí chính thống, hoặc khảo sát trực tiếp của dự án khi người được hỏi đã đồng ý. Chúng tôi không đăng tin đồn, không chép tin không rõ nguồn.</p></div>
+</div></section>
+
+<section class="villages" id="lang-nghe"><div class="w">
+<h2>Năm làng nghề đầu tiên</h2>
+<p class="lead">Chặng đầu bắt đầu từ năm làng nghề của Hà Nội, mỗi làng một nghề. Sau đó sẽ mở rộng ra các làng nghề trên cả nước. Hồ sơ từng làng được bổ sung dần sau mỗi đợt khảo sát.</p>
+<div class="vlist">
+
+<article class="v" id="van-phuc" style="--c:#c8372d">
+<div class="pic"><svg viewBox="0 0 120 120"><path d="M20 110 C20 60 40 25 62 12 C84 30 72 80 96 110Z" fill="#fff"/><path d="M62 12 C74 40 68 85 96 110" stroke="#c8372d" stroke-width="4" fill="none"/></svg></div>
+<div class="body">
+<span class="tag">Đang khảo sát</span>
+<h3>Lụa Vạn Phúc</h3>
+<p class="where">Dệt lụa tơ tằm · Phường Hà Đông, Hà Nội (trước là phường Vạn Phúc, quận Hà Đông)</p>
+<p>Làng dệt lụa nghìn năm tuổi, quê hương của người khởi xướng dự án. Vạn Phúc là nơi Làng Nghề Số khảo sát đầu tiên, với 20 hộ trong bốn tuần.</p>
+<div class="stats">
+<div><b>4.000+</b>hộ dân</div>
+<div><b>150</b>cơ sở sản xuất, hộ kinh doanh</div>
+<div><b>346</b>lao động</div>
+<div><b>116</b>máy dệt ở 32 cơ sở</div>
+<div><b>1,2 triệu m</b>vải mỗi năm</div>
+<div><b>13</b>nghệ nhân</div>
+</div>
+<p>Từ năm 2021 làng đón trên 454.000 lượt khách, trong đó hơn 181.000 lượt khách quốc tế. Nhưng mới chỉ một cơ sở có website và gian hàng trực tuyến, và dưới 5% sản phẩm có mã QR truy xuất nguồn gốc.</p>
+<p class="src">Tình trạng công nhận làng nghề: đang đối chiếu quyết định của cơ quan có thẩm quyền.<br>Nguồn: <a href="https://www.vietnamplus.vn/chuyen-doi-so-o-lang-lua-van-phuc-dua-di-san-nghin-nam-tro-thanh-diem-den-so-post1131784.vnp">VietnamPlus (TTXVN), 22/8/2026</a>.</p>
+</div></article>
+
+<article class="v" id="bat-trang" style="--c:#1e3f94">
+<div class="pic"><svg viewBox="0 0 120 120"><path d="M40 112 C18 90 20 58 44 48 L44 30 C36 27 36 20 44 18 L76 18 C84 20 84 27 76 30 L76 48 C100 58 102 90 80 112Z" fill="#fff"/><path d="M28 74 C45 62 70 90 92 74" stroke="#1e3f94" stroke-width="5" fill="none"/></svg></div>
+<div class="body">
+<span class="tag s">Sắp khảo sát</span>
+<h3>Gốm Bát Tràng</h3>
+<p class="where">Gốm sứ · Xã Bát Tràng, Hà Nội (trước thuộc huyện Gia Lâm)</p>
+<p>Làng gốm bên bờ sông Hồng, đi đầu trong việc đưa sản phẩm lên mạng và gắn tem truy xuất nguồn gốc.</p>
+<div class="stats">
+<div><b>1.350+</b>hộ làm nghề ở Bát Tràng, Giang Cao, Kim Lan</div>
+<div><b>70</b>sản phẩm OCOP 3 đến 5 sao, có tem QR</div>
+<div><b>~20%</b>cơ sở thường xuyên livestream bán hàng</div>
+</div>
+<p class="src">Tình trạng công nhận làng nghề: đang đối chiếu quyết định của cơ quan có thẩm quyền.<br>Nguồn: <a href="https://www.vietnamplus.vn/bat-trang-phat-huy-gia-tri-truyen-thong-thong-qua-dinh-hinh-lang-nghe-so-post1132289.vnp">VietnamPlus (TTXVN), 27/8/2026</a>; <a href="https://vienkientruclangnghe.vn/gioi-thieu-ve-lang-gom-bat-trang">Viện Kiến trúc và Bảo tồn Phát triển Làng nghề, 2/10/2026</a>.</p>
+</div></article>
+
+<article class="v" id="can-kiem" style="--c:#8a542c">
+<div class="pic"><svg viewBox="0 0 120 120"><rect x="16" y="44" width="88" height="14" rx="3" fill="#fff"/><rect x="24" y="58" width="10" height="52" fill="#f1dcc6"/><rect x="86" y="58" width="10" height="52" fill="#f1dcc6"/><rect x="30" y="84" width="60" height="7" fill="#f1dcc6"/></svg></div>
+<div class="body">
+<span class="tag s">Sắp khảo sát</span>
+<h3>Mộc Cần Kiệm</h3>
+<p class="where">Mộc, đồ gỗ · Làng Cần Kiệm, Thạch Thất cũ, Hà Nội</p>
+<p>Làng nghề mộc ở vùng Thạch Thất. Số liệu về số hộ, lao động và sản phẩm sẽ được đăng sau khi dự án khảo sát và đối chiếu với nguồn chính thống.</p>
+<p class="src">Tình trạng công nhận làng nghề: đang đối chiếu quyết định của cơ quan có thẩm quyền.<br>Chưa có số liệu đã kiểm chứng.</p>
+</div></article>
+
+<article class="v" id="non-chuong" style="--c:#c99a3e">
+<div class="pic"><svg viewBox="0 0 120 120"><path d="M60 22 L112 92 L8 92Z" fill="#fff"/><path d="M33 70 L87 70 M22 82 L98 82" stroke="#c99a3e" stroke-width="3"/></svg></div>
+<div class="body">
+<span class="tag s">Sắp khảo sát</span>
+<h3>Nón Chuông</h3>
+<p class="where">Làm nón lá · Xã Thanh Oai, Hà Nội (trước là xã Phương Trung, huyện Thanh Oai)</p>
+<p>Theo các bậc cao niên, nghề làm nón ở Chuông có từ khoảng thế kỷ 8. Mỗi chiếc nón có ba lớp lá và 16 vòng tre từ chóp xuống vành, khâu bằng sợi cước trong suốt.</p>
+<div class="stats">
+<div><b>3 lớp lá</b>lá lót, mo tre, lá lụi</div>
+<div><b>16</b>vòng tre</div>
+<div><b>40–150 nghìn đ</b>một chiếc</div>
+<div><b>6 phiên</b>chợ nón mỗi tháng</div>
+</div>
+<p>Chợ nón họp vào các ngày 4, 10, 14, 20, 24 và 30 âm lịch, từ khoảng 4 giờ 30 đến 7 giờ sáng.</p>
+<p class="src">Tình trạng công nhận làng nghề: đang đối chiếu quyết định của cơ quan có thẩm quyền.<br>Nguồn: <a href="https://www.vietnamplus.vn/non-la-lang-chuong-ba-lop-la-16-vong-tre-va-hon-nghe-xu-bac-post1131198.vnp">VietnamPlus (TTXVN), 1/9/2026</a>.</p>
+</div></article>
+
+<article class="v" id="chuyen-my" style="--c:#1a1410">
+<div class="pic"><svg viewBox="0 0 120 120"><g fill="#eef3ff"><circle cx="60" cy="60" r="12"/><ellipse cx="60" cy="28" rx="9" ry="16"/><ellipse cx="60" cy="92" rx="9" ry="16"/><ellipse cx="28" cy="60" rx="16" ry="9"/><ellipse cx="92" cy="60" rx="16" ry="9"/></g></svg></div>
+<div class="body">
+<span class="tag s">Sắp khảo sát</span>
+<h3>Khảm trai Chuyên Mỹ</h3>
+<p class="where">Khảm trai, sơn mài · Xã Chuyên Mỹ, Hà Nội (trước thuộc huyện Phú Xuyên)</p>
+<p>Làng Chuôn Ngọ của xã Chuyên Mỹ được coi là nơi phát tích nghề khảm trai Việt Nam, một trong bách nghệ của Thăng Long xưa. Theo tư liệu của làng, cụ Trương Công Thành dạy nghề cho cư dân vùng chiêm trũng từ khoảng năm 1050. Sản phẩm gồm hoành phi, câu đối, tủ chè, sập gụ, tràng kỷ, khay, hộp và tranh khảm.</p>
+<div class="stats">
+<div><b>~1050</b>năm khởi nghề theo tư liệu làng</div>
+<div><b>20</b>nghệ nhân được công nhận</div>
+<div><b>5–10 năm</b>học nghề mới cứng tay</div>
+</div>
+<p class="src">Tình trạng công nhận làng nghề: đang đối chiếu quyết định của cơ quan có thẩm quyền.<br>Nguồn: <a href="https://nhandan.vn/doi-tay-tao-net-tinh-hoa-post1000380.html">Báo Nhân Dân, 5/11/2026</a>; <a href="https://vienkientruclangnghe.vn/gioi-thieu-ve-lang-kham-trai-chuon-ngo">Viện Kiến trúc và Bảo tồn Phát triển Làng nghề, 2/10/2026</a>.</p>
+</div></article>
+
+</div>
+</div></section>
+
+<section id="ket-noi"><div class="w">
+<h2>Website giúp làng nghề thế nào</h2>
+<p class="lead">Mỗi làng có một trang riêng, như một tấm danh thiếp và một bảo tàng nhỏ trên mạng. Bà con không cần biết công nghệ: đội ngũ về tận làng để khảo sát, chụp ảnh, ghi chép và đưa lên giúp.</p>
+<div class="two" style="margin-top:24px">
+<div class="box"><h3>Hồ sơ và tư liệu</h3><ul>
+<li><b>Hồ sơ làng nghề:</b> lịch sử, nghề chính, số hộ, sản phẩm tiêu biểu, bản đồ làng.</li>
+<li><b>Hồ sơ nghệ nhân và cơ sở:</b> ảnh sản phẩm, cách liên hệ, chỉ đường.</li>
+<li><b>Kho tư liệu:</b> ảnh, video quy trình, câu chuyện của các cụ.</li>
+<li><b>Mã QR cho sản phẩm:</b> khách quét mã là biết ai làm, ở làng nào.</li>
+</ul></div>
+<div class="box"><h3>Kết nối các làng</h3><ul>
+<li><b>Làng với làng:</b> cùng làm bộ sản phẩm chung, ví dụ khăn lụa, chén gốm, hộp gỗ khảm trai.</li>
+<li><b>Làng với hiệp hội, chính quyền:</b> số liệu thật để xin hỗ trợ, tổ chức hội chợ.</li>
+<li><b>Làng với nhà thiết kế, trường học:</b> đặt hàng cho công trình, mời nghệ nhân dạy nghề.</li>
+<li><b>Làng với du khách:</b> lịch trình tham quan, trải nghiệm tự tay làm.</li>
+</ul></div>
+<div class="box"><h3>Giao thương trong nước</h3><ul>
+<li><b>Danh bạ cơ sở và sản phẩm:</b> khách liên hệ và mua trực tiếp với từng cơ sở. Làng Nghề Số không đứng ra bán hay thu tiền.</li>
+<li><b>Kênh bán sẵn có:</b> bộ ảnh và mô tả chuẩn để đưa lên Shopee, TikTok Shop, Facebook.</li>
+<li><b>Đơn hàng lớn:</b> doanh nghiệp, khách sạn tìm đúng làng, đúng cơ sở.</li>
+</ul></div>
+<div class="box"><h3>Xuất khẩu</h3><ul>
+<li>Hồ sơ làng, cơ sở, sản phẩm có bản tiếng Anh.</li>
+<li>Chuẩn hoá kích thước, chất liệu, năng lực sản xuất, giá sỉ.</li>
+<li>Tổng hợp thông tin về OCOP, chỉ dẫn địa lý, truy xuất nguồn gốc; giới thiệu đến cơ quan có thẩm quyền tư vấn.</li>
+<li>Gom đơn để hộ nhỏ đủ số lượng xuất khẩu.</li>
+</ul></div>
+</div>
+<h3 style="margin-top:44px">Bốn bước thực hiện</h3>
+<div class="steps">
+<div class="now"><b>1. Khảo sát và lập hồ sơ</b><br><small>Đang làm, bắt đầu từ Vạn Phúc</small></div>
+<div><b>2. Số hoá tư liệu</b><br><small>Ảnh, video, ghi chép nghề và nghệ nhân</small></div>
+<div><b>3. Quảng bá song ngữ</b><br><small>Hồ sơ Việt – Anh trên website</small></div>
+<div><b>4. Bán hàng và xuất khẩu</b><br><small>Kết nối khách trong nước và đối tác</small></div>
+</div>
+</div></section>
+
+<section id="nhiem-vu"><div class="w">
+<h2>Trọng tâm: số hoá làng nghề</h2>
+<p class="lead">Viện Nghiên cứu, Tư vấn Kiến trúc và Bảo tồn Phát triển Làng nghề triển khai 30 nhiệm vụ làng nghề, chia thành 5 lĩnh vực. Làng Nghề Số tập trung vào lĩnh vực dữ liệu số và chuyển đổi số, tức các nhiệm vụ số 10, 21 và 28.</p>
+<div class="nvgrid" style="grid-template-columns:minmax(0,1fr)"><div class="nvg dig"><h3>3. Dữ liệu số và chuyển đổi số</h3><ul><li class=hl><b>10</b>Tham gia hoàn thiện hệ thống dữ liệu quốc gia về làng nghề.</li><li class=hl><b>21</b>Thực hiện chuyển đổi số cho các làng nghề: xây dựng, quản lý và khai thác cơ sở dữ liệu làng nghề.</li><li class=hl><b>28</b>Tư vấn lập cơ sở dữ liệu làng nghề: bản đồ làng nghề, hồ sơ làng nghề, trung tâm nghệ nhân, trung tâm thiết kế, trung tâm xúc tiến xuất khẩu, du lịch làng nghề.</li></ul></div></div>
+<details class="more"><summary>Xem đủ 30 nhiệm vụ của Viện (4 lĩnh vực còn lại)</summary><div class="nvgrid"><div class="nvg"><h3>1. Quy hoạch và kiến trúc làng nghề</h3><ul><li><b>1</b>Đề án, dự án kiến trúc, quy hoạch không gian làng nghề kết hợp với du lịch.</li><li><b>2</b>Quy hoạch chi tiết 1/500 làng nghề, các quy hoạch khác.</li><li><b>3</b>Thiết kế điển hình kiến trúc làng nghề: đình làng, chùa, không gian trưng bày, triển lãm.</li><li><b>4</b>Lập dự án xin thành lập cụm khu sản xuất, trưng bày, triển lãm giới thiệu sản phẩm làng nghề.</li><li><b>5</b>Tư vấn, thiết kế không gian kiến trúc làng nghề phù hợp với văn hóa từng địa phương.</li><li><b>6</b>Xây dựng giải pháp bảo tồn di sản kiến trúc và không gian truyền thống tại các làng nghề.</li><li><b>7</b>Làm đồ án gắn với bảo tồn làng nghề kết hợp phát triển du lịch văn hóa làng nghề.</li><li><b>26</b>Tư vấn quản lý dự án, giám sát thi công các công trình làng nghề.</li></ul></div><div class="nvg"><h3>2. Nghiên cứu, tiêu chuẩn và chính sách</h3><ul><li><b>8</b>Phối hợp với địa phương để phục hồi, phát triển làng nghề có nguy cơ mai một.</li><li><b>9</b>Khảo sát, đánh giá hiện trạng và xây dựng bộ tiêu chí phát triển làng nghề.</li><li><b>11</b>Tham gia xây dựng tiêu chuẩn quốc gia về không gian làng nghề.</li><li><b>12</b>Tham gia xây dựng, góp ý các cơ chế, chính sách liên quan đến phát triển làng nghề.</li><li><b>13</b>Tư vấn cho các Bộ, ngành, địa phương trong công tác quy hoạch và quản lý làng nghề.</li><li><b>14</b>Thực hiện phản biện xã hội với các dự án có tác động đến làng nghề.</li><li><b>27</b>Đánh giá VCI (thang điểm xếp hạng làng nghề, chỉ số phát triển làng nghề).</li></ul></div><div class="nvg"><h3>4. Đào tạo, nghệ nhân và hợp tác học thuật</h3><ul><li><b>15</b>Tổ chức đào tạo, tập huấn, hội thảo về các làng nghề (ví dụ: tổ chức cho học sinh tham quan, trải nghiệm tại làng nghề).</li><li><b>16</b>Liên kết với các trường đại học, viện nghiên cứu trong và ngoài nước về làng nghề.</li><li><b>18</b>Tổ chức các chương trình hỗ trợ nghệ nhân quảng bá, tiêu thụ sản phẩm và đào tạo chuyển giao công nghệ.</li><li><b>22</b>Đào tạo, bồi dưỡng và chuyển giao công nghệ trong các lĩnh vực hoạt động của Viện đối với các làng nghề.</li><li><b>23</b>Liên kết đào tạo, bồi dưỡng và phát triển đội ngũ nghệ nhân làng nghề.</li><li><b>24</b>Hằng năm rà soát, lập hồ sơ phong tặng nghệ nhân làng nghề đủ tiêu chuẩn, phối hợp với Hiệp hội Làng nghề trong cả nước.</li></ul></div><div class="nvg"><h3>5. Xúc tiến thương mại và phát triển bền vững</h3><ul><li><b>17</b>Thực hiện các chương trình hợp tác về làng nghề với các nước: giới thiệu sản phẩm, trưng bày triển lãm.</li><li><b>19</b>Tổ chức hội thảo, triển lãm xúc tiến thương mại các làng nghề.</li><li><b>20</b>Tổ chức trưng bày, triển lãm tại các phường, xã, tỉnh và thành phố về các làng nghề.</li><li><b>25</b>Thực hiện đề tài, dự án quốc tế để triển lãm, tiêu thụ và quảng bá sản phẩm làng nghề.</li><li><b>29</b>Tư vấn, thi công không gian môi trường xanh làng nghề (điện mặt trời), xử lý triệt để chất thải làng nghề.</li><li><b>30</b>Ứng dụng sản phẩm làng nghề vào đời sống, hướng tới sản phẩm bền vững, thân thiện môi trường để xuất khẩu.</li></ul></div></div></details>
+<p class="note" style="margin-top:16px">Nguồn: Thông báo số 01/TB-RICACVCD ngày 9/9/2026 của Viện Nghiên cứu, Tư vấn Kiến trúc và Bảo tồn Phát triển Làng nghề.</p>
+</div></section>
+
+<section id="de-an" style="background:var(--blue2)"><div class="w">
+<h2>Đồng hành cùng Đề án cơ sở dữ liệu số làng nghề</h2>
+<p class="lead">Viện Nghiên cứu, Tư vấn Kiến trúc và Bảo tồn Phát triển Làng nghề đang đề xuất Đề án “Xây dựng và vận hành Cơ sở dữ liệu số làng nghề Việt Nam giai đoạn 2027–2030”, trình Hiệp hội Làng nghề Việt Nam xem xét. Làng Nghề Số là một phần việc hỗ trợ cho đề án này, và áp dụng cùng nguyên tắc dữ liệu.</p>
+<div class="two" style="margin-top:24px">
+<div class="box"><h3>Nguyên tắc dữ liệu</h3><ul>
+<li>Mỗi thông tin có nguồn gốc, thời điểm cập nhật, người cung cấp và trạng thái xác minh.</li>
+<li>Phân biệt rõ làng nghề đã được cơ quan có thẩm quyền công nhận với nơi có hoạt động nghề đang khảo sát.</li>
+<li>Không tự xác lập tình trạng công nhận; chỉ ghi theo quyết định của cơ quan có thẩm quyền.</li>
+<li>Thu thập tối thiểu dữ liệu cá nhân, có thông báo mục đích và sự đồng ý.</li>
+</ul></div>
+<div class="box"><h3>Quy trình 9 bước cho mỗi hồ sơ</h3><ol>
+<li>Lập danh mục và kế hoạch khảo sát</li>
+<li>Gửi thông báo, biểu mẫu, hướng dẫn</li>
+<li>Tiếp nhận, kiểm tra thông tin và minh chứng</li>
+<li>Đối chiếu nguồn chính thức, khảo sát bổ sung</li>
+<li>Chuẩn hoá, loại trùng, cấp mã</li>
+<li>Kiểm định và phê duyệt</li>
+<li>Phân loại công khai hay nội bộ, công bố phần đủ điều kiện</li>
+<li>Cập nhật biến động, lưu lịch sử</li>
+<li>Đánh giá chất lượng, báo cáo định kỳ</li>
+</ol></div>
+</div>
+<p class="note" style="margin-top:18px">Theo dự thảo đề án, giai đoạn thí điểm dự kiến làm năm 2027 tại Hà Nội và Hưng Yên, trước khi mở rộng ra 34 tỉnh, thành phố. Nội dung đề án đang ở dạng dự thảo, chưa được phê duyệt.</p>
+</div></section>
+
+<section class="join" id="chung-tay"><div class="w">
+<h2>Cùng chung tay</h2>
+<p>Làng Nghề Số là của bà con làng nghề. Nó chỉ mạnh khi có nhiều người cùng góp sức.</p>
+<div class="two" style="margin-top:20px">
+<div class="box"><b>Bà con, nghệ nhân</b><p>Đăng ký để cơ sở được giới thiệu, chia sẻ câu chuyện nghề của gia đình.</p></div>
+<div class="box"><b>Hiệp hội, chính quyền</b><p>Cùng khảo sát, xác nhận số liệu và lan toả đến hội viên.</p></div>
+<div class="box"><b>Doanh nghiệp, nhà thiết kế, khách hàng</b><p>Đặt hàng, hợp tác và giới thiệu sản phẩm làng nghề.</p></div>
+<div class="box"><b>Con em làng nghề ở xa</b><p>Gửi ảnh, tư liệu và ký ức về làng mình.</p></div>
+</div>
+<p class="motto">Giữ nghề là giữ làng. Giữ làng là giữ hồn Việt.</p>
+<div class="box" style="margin-top:8px"><b>Liên hệ</b>
+<p style="margin:.4em 0 0">Công ty cổ phần đầu tư xây dựng Vina Thiên Bình<br>
+Tổng giám đốc: Phạm Khánh Tùng<br>
+Địa chỉ: Số 03 Lô D49, cổng số 1, khu D, KĐT Geleximco, phường Dương Nội, Hà Nội<br>
+Điện thoại: <a href="tel:+84899999360">089.9999.360</a> · Email: <a href="mailto:vinathienbinh@gmail.com">vinathienbinh@gmail.com</a></p></div>
+<p>Kênh thông tin: <a href="https://vienkientruclangnghe.vn">vienkientruclangnghe.vn</a> · <a href="https://www.facebook.com/share/19Wkr63SQy/">Facebook</a> · <a href="https://www.youtube.com/@RICACVCD">YouTube</a> · <a href="https://www.tiktok.com/@ricacvcd">TikTok</a></p>
+</div></section>
+
+<section id="du-lieu"><div class="w">
+<h2>Chính sách dữ liệu cá nhân</h2>
+<div class="two">
+<div><p>Làng Nghề Số tuân thủ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (hiệu lực từ 01/01/2026).</p>
+<ul>
+<li>Thông tin cá nhân (tên, số điện thoại, ảnh) chỉ được thu thập và đăng khi bà con đồng ý bằng văn bản.</li>
+<li>Không thu số căn cước công dân hay giấy tờ tuỳ thân.</li>
+<li>Bà con có quyền xem, sửa hoặc yêu cầu gỡ thông tin của mình bất cứ lúc nào.</li>
+<li>Số liệu công khai chỉ ở dạng tổng hợp, không gắn với cá nhân.</li>
+<li>Website không dùng công cụ theo dõi hay quảng cáo.</li>
+</ul>
+<p><a class="btn" href="chinh-sach-du-lieu.html">Đọc chính sách bảo vệ dữ liệu đầy đủ</a></p></div>
+<div class="box"><h3>Ảnh và tư liệu</h3><p style="margin:0">Ảnh, video trên website do dự án tự chụp với sự đồng ý của người trong ảnh, hoặc được tác giả cho phép và ghi tên. Hình minh hoạ hiện tại là hình vẽ tạm, sẽ thay bằng ảnh thật sau khảo sát.</p></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="w">
+<b style="color:#fff;font-size:16px">Dữ Liệu &amp; Giao Thương Làng Nghề Số</b>
+<span>Số hoá tinh hoa, kết nối giao thương. · Digitizing heritage, connecting trade.</span>
+<span>Dự án do ông Phạm Khánh Tùng, Trưởng phòng Nghiên cứu và Thực nghiệm 16, Viện Nghiên cứu, Tư vấn Kiến trúc và Bảo tồn Phát triển Làng nghề, khởi xướng để hỗ trợ Viện về làng nghề số, cùng các chuyên gia cộng tác.</span>
+<span>Liên hệ: Công ty CP đầu tư xây dựng Vina Thiên Bình · 089.9999.360 · vinathienbinh@gmail.com</span>
+<span>Kênh thông tin: <a href="https://vienkientruclangnghe.vn">vienkientruclangnghe.vn</a> · <a href="https://www.facebook.com/share/19Wkr63SQy/">Facebook</a> · <a href="https://www.youtube.com/@RICACVCD">YouTube</a> · <a href="https://www.tiktok.com/@ricacvcd">TikTok</a></span>
+<span>Số liệu tra cứu ngày 19/12/2026 · langngheso.top</span>
+</div></footer>
+</body>
+</html>
