@@ -170,3 +170,9 @@ footer b{color:#fff;font:700 20px var(--serif)}
 footer a{color:#d8e1f0}
 .credits-list{font-size:12.5px;color:#8e9ab0;margin-top:14px;line-height:1.6}
 .credits-list a{color:#aab6cc}
+
+.sub-h{font-size:30px;margin-top:56px}
+.benefits{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 32px;margin:20px 0 0}
+.benefits div{padding:14px 0;border-top:1px solid var(--line)}
+.benefits dt{font:700 20px/1.3 var(--serif);color:var(--lam);margin-bottom:4px}
+.benefits dd{margin:0;font-size:15.5px;color:var(--xam)}
