@@ -58,7 +58,8 @@
   function theHo(h) {
     var t = el('article', 'dl-the');
     t.appendChild(el('p', 'dl-lang-ten', TEN[h.ma_lang] || h.ma_lang));
-    t.appendChild(el('h3', null, h.ten_co_so || ('Hộ ' + h.ma_ho)));
+    var h3 = el('h3'), lk = el('a', null, h.ten_co_so || ('Hộ ' + h.ma_ho));
+    lk.href = 'ho.html?ma=' + encodeURIComponent(h.ma_ho); h3.appendChild(lk); t.appendChild(h3);
     if (h.san_pham_chinh) t.appendChild(el('p', null, h.san_pham_chinh));
     if (h.chung_nhan) t.appendChild(el('p', 'dl-nhan', h.chung_nhan));
     var lh = el('p', 'dl-lh');
@@ -74,7 +75,9 @@
       lh.appendChild(b);
     }
     if (lh.childNodes.length) t.appendChild(lh);
-    t.appendChild(el('p', 'dl-ma', 'Mã hộ ' + h.ma_ho));
+    var m = el('p', 'dl-ma'), q = el('a', null, 'Hồ sơ và mã QR');
+    q.href = 'ho.html?ma=' + encodeURIComponent(h.ma_ho);
+    m.appendChild(document.createTextNode('Mã hộ ' + h.ma_ho + ' · ')); m.appendChild(q); t.appendChild(m);
     return t;
   }
 
