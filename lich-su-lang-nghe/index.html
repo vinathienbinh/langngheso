@@ -40,6 +40,15 @@
 .src{font-size:14.5px;color:var(--xam);background:#fff;border-radius:10px;padding:12px 16px;margin-top:16px}
 .src a{color:var(--xam)}
 .src ol{margin:6px 0 0;padding-left:20px}
+.anh-lang{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto;gap:12px;margin:18px 0 20px}
+.anh-lang figure{margin:0;display:flex;flex-direction:column}
+.anh-lang .lon{grid-row:span 2}
+.anh-lang img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px;background:var(--celadon)}
+.anh-lang .lon img{flex:1;min-height:0;height:auto;border-radius:160px 160px 8px 8px}
+.anh-lang figure:not(.lon) img{aspect-ratio:16/9;height:auto}
+.anh-lang figcaption{font-size:13.5px;color:var(--xam);margin-top:6px}
+.anh-lang .anh-nguon{grid-column:1/-1;font-size:13.5px;color:var(--xam);margin:0}
+@media (max-width:600px){.anh-lang{grid-template-columns:1fr 1fr}.anh-lang .lon{grid-column:1/-1;grid-row:auto}.anh-lang .lon img{aspect-ratio:4/3.4;height:auto;border-radius:120px 120px 8px 8px}}
 .back{margin-top:56px}
 </style>
 </head>
@@ -66,6 +75,14 @@
 <!-- ============ VẠN PHÚC ============ -->
 <section class="lang" id="van-phuc">
   <header><img src="../assets/brand/nghe/det-lua.svg" alt=""><div><h2>Lụa Vạn Phúc</h2><p class="where">Dệt lụa tơ tằm. Phường Hà Đông, Hà Nội (trước là phường Vạn Phúc, quận Hà Đông).</p></div></header>
+
+  <div class="anh-lang">
+    <figure class="lon"><img src="../assets/img/vp/van-phuc-cong-lang.webp" alt="Cổng làng Vạn Phúc xây gạch, mái cong, trên cổng có chữ Làng Vạn Phúc" width="1400" height="1186" loading="lazy"><figcaption>Cổng làng Vạn Phúc.</figcaption></figure>
+    <figure><img src="../assets/img/vp/van-phuc-bien-chao.webp" alt="Biển chào Làng lụa Vạn Phúc, Kính chào quý khách" width="1600" height="732" loading="lazy"><figcaption>Biển chào vào làng lụa.</figcaption></figure>
+    <figure><img src="../assets/img/vp/van-phuc-cay-da.webp" alt="Cây đa cổ thụ đầu làng Vạn Phúc treo đèn lồng" width="1400" height="855" loading="lazy"><figcaption>Cây đa đầu làng.</figcaption></figure>
+    <p class="anh-nguon">Ảnh: Phạm Khánh Tùng, 12/2026. Biển số xe và người qua đường đã được làm mờ.</p>
+  </div>
+
 
   <p>Vạn Phúc có hơn một nghìn năm làm lụa và được xem là làng dệt lụa tơ tằm lâu đời nhất của Việt Nam còn giữ nghề đến hôm nay. Cái tên "lụa Hà Đông" mà nhiều người biết đến chính là lụa của làng này.<sup>[1]</sup></p>
 
