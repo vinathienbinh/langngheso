@@ -106,7 +106,15 @@ header.top .dang-nhap svg{width:16px;height:16px;flex:none}
   header.top .dang-nhap{order:2;margin-left:auto;padding:8px 10px}
   header.top .menu-btn{order:3;margin-left:8px}
 }
-@media (max-width:420px){header.top .dang-nhap span{display:none}}
+/* Điện thoại (đến 600px, gồm iPhone Pro Max ~440px): Đăng nhập chỉ còn biểu tượng, chữ Menu không xuống dòng */
+@media (max-width:600px){
+  header.top .dang-nhap{padding:0;width:42px;height:42px;justify-content:center}
+  header.top .dang-nhap span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  header.top .dang-nhap svg{width:18px;height:18px}
+  header.top .menu-btn{white-space:nowrap;flex:none}
+  header.top .logo{min-width:0}
+  .hero .credit{padding-right:64px}
+}
 
 /* Đợt cân đối 3 (20/12): nhịp khoảng cách đều, lưới 5 ô không để trống, điện thoại gọn hơn */
 main section:not(#lang-nghe):not(.camket),main #lang-nghe{padding-block:clamp(48px,6vw,80px)}
