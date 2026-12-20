@@ -1,0 +1,16 @@
+/* Làng Nghề Số • Dải cam kết và biểu tượng 5 nghề */
+.camket{background:var(--celadon);border-top:1px solid var(--celadon2);border-bottom:1px solid var(--celadon2)}
+.camket ul{list-style:none;margin:0 auto;padding:22px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1180px}
+.camket li{display:flex;gap:14px;align-items:flex-start}
+.camket img{flex:none;width:48px;height:48px}
+.camket b{display:block;font:700 21px/1.2 var(--serif);color:var(--lam);margin:2px 0 4px}
+.camket span{display:block;font-size:16px;line-height:1.5;color:var(--muc)}
+.camket a{color:var(--lam);font-weight:600}
+@media (max-width:860px){.camket ul{grid-template-columns:1fr;gap:16px;padding:18px 24px}}
+.tile .tileText::before{content:"";display:block;width:44px;height:44px;margin-bottom:10px;background:no-repeat center/contain}
+.tile[href="#van-phuc"] .tileText::before{background-image:url(../brand/nghe/det-lua.svg)}
+.tile[href="#bat-trang"] .tileText::before{background-image:url(../brand/nghe/gom.svg)}
+.tile[href="#can-kiem"] .tileText::before{background-image:url(../brand/nghe/moc.svg)}
+.tile[href="#non-chuong"] .tileText::before{background-image:url(../brand/nghe/non-la.svg)}
+.tile[href="#chuyen-my"] .tileText::before{background-image:url(../brand/nghe/kham-trai.svg)}
+.tile:not([href="#van-phuc"]):not([href="#bat-trang"]):not([href="#can-kiem"]):not([href="#non-chuong"]):not([href="#chuyen-my"]) .tileText::before{display:none}
