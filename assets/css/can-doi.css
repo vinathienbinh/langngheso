@@ -80,3 +80,28 @@ small,.note{font-size:14.5px}
 @media (min-width:981px) and (max-width:1279px){
   #menu{flex-wrap:wrap;justify-content:flex-end;row-gap:0}
 }
+
+/* Menu gọn 6 mục (anh Tùng, 20/12): Làng nghề, Số hoá, Giao thương, Về dự án có nhóm con; Liên hệ; Khảo sát */
+header nav.menu6{align-items:center;gap:2px;flex-wrap:nowrap}
+header nav.menu6>a,.menu6 .nhom-nut{font:500 15px/1 var(--sans);color:var(--muc);padding:10px 12px;border-radius:6px;text-decoration:none}
+.menu6 .nhom{position:relative}
+.menu6 .nhom-nut{background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.menu6 .nhom-nut::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.menu6 .nhom-nut[aria-expanded="true"]::after{transform:translateY(1px) rotate(225deg)}
+.menu6 .nhom-nut:hover,.menu6 .nhom-nut[aria-expanded="true"],header nav.menu6>a:hover{background:var(--celadon);color:var(--lam)}
+.menu6 .nhom-nut:focus-visible,header nav.menu6 a:focus-visible{outline:3px solid #c9a24e;outline-offset:1px}
+.menu6 .nhom-ds{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:220px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(31,59,115,.12);padding:6px;z-index:50}
+.menu6 .nhom-nut[aria-expanded="true"]+.nhom-ds{display:block}
+.menu6 .nhom-ds a{display:block;padding:10px 12px;border-radius:6px;font-size:15px;color:var(--muc);text-decoration:none;white-space:nowrap}
+.menu6 .nhom-ds a:hover{background:var(--celadon);color:var(--lam)}
+header nav.menu6 a.survey-link{color:#fff;background:var(--son);margin-left:6px;padding:10px 16px}
+header nav.menu6 a.survey-link:hover{background:#8f2a23;color:#fff}
+@media (min-width:981px){header nav.menu6 a,.menu6 .nhom-nut{font-size:15px}}
+@media (max-width:980px){
+  header nav.menu6{flex-wrap:nowrap;align-items:stretch;max-height:calc(100vh - 68px);overflow:auto}
+  .menu6 .nhom-nut{width:100%;justify-content:space-between;padding:12px 8px;font-size:17px}
+  .menu6 .nhom-ds{position:static;box-shadow:none;border:0;border-left:2px solid var(--celadon2);border-radius:0;margin:0 0 6px 10px;padding:0 0 0 6px;min-width:0}
+  .menu6 .nhom-ds a{white-space:normal;font-size:16px}
+  header nav.menu6>a{padding:12px 8px;font-size:17px}
+  header nav.menu6 a.survey-link{margin:8px 0 0;text-align:center}
+}
