@@ -59,13 +59,13 @@
     'qr-p': ['Dán lên sản phẩm hoặc bao bì. Khách quét mã sẽ mở đúng trang này.', 'Scanning this code on a product opens this page.'],
     'in-tem': ['In tem QR', 'Print QR labels'],
     'qr-aria': ['Mã QR dẫn tới hồ sơ này', 'QR code linking to this profile'],
-    'b-VP': ['Vạn Phúc', 'Van Phuc'], 'b-BT': ['Bát Tràng', 'Bat Trang'], 'b-TT': ['Cần Kiệm', 'Can Kiem'],
+    'b-VP': ['Vạn Phúc', 'Van Phuc'], 'b-BT': ['Bát Tràng', 'Bat Trang'], 'b-TT': ['Chàng Sơn', 'Chang Son'],
     'b-NC': ['Nón Chuông', 'Chuong'], 'b-CM': ['Chuyên Mỹ', 'Chuyen My'],
     'hs-tieu-de': ['Hồ sơ cơ sở làm nghề – Làng Nghề Số', 'Craft workshop profile – Lang Nghe So']
   };
   var LANG_TEN = {
     VP: ['Lụa Vạn Phúc', 'Van Phuc silk village'], BT: ['Gốm Bát Tràng', 'Bat Trang ceramics village'],
-    TT: ['Mộc Cần Kiệm', 'Can Kiem woodcraft village'], NC: ['Nón Chuông', 'Chuong conical hat village'],
+    TT: ['Mộc Chàng Sơn', 'Chang Son woodcraft village'], NC: ['Nón Chuông', 'Chuong conical hat village'],
     CM: ['Khảm trai Chuyên Mỹ', 'Chuyen My mother-of-pearl inlay village']
   };
   var q = new URLSearchParams(location.search).get('lang');

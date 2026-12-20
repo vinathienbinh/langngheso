@@ -3,7 +3,7 @@
   'use strict';
   var LANG = {
     VP: ['Lụa Vạn Phúc', 'det-lua', 'van-phuc'], BT: ['Gốm Bát Tràng', 'gom', 'bat-trang'],
-    TT: ['Mộc Cần Kiệm', 'moc', 'can-kiem'], NC: ['Nón Chuông', 'non-la', 'non-chuong'],
+    TT: ['Mộc Chàng Sơn', 'moc', 'chang-son'], NC: ['Nón Chuông', 'non-la', 'non-chuong'],
     CM: ['Khảm trai Chuyên Mỹ', 'kham-trai', 'chuyen-my']
   };
   var NN = window.LNS_NN, T = NN.T;

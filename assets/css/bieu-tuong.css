@@ -10,7 +10,7 @@ section.camket{padding:0!important;background:var(--celadon);border-top:1px soli
 .tile .tileText::before{content:"";display:block;width:44px;height:44px;margin-bottom:10px;background:no-repeat center/contain}
 .tile[href="#van-phuc"] .tileText::before{background-image:url(../brand/nghe/det-lua.svg)}
 .tile[href="#bat-trang"] .tileText::before{background-image:url(../brand/nghe/gom.svg)}
-.tile[href="#can-kiem"] .tileText::before{background-image:url(../brand/nghe/moc.svg)}
+.tile[href="#chang-son"] .tileText::before{background-image:url(../brand/nghe/moc.svg)}
 .tile[href="#non-chuong"] .tileText::before{background-image:url(../brand/nghe/non-la.svg)}
 .tile[href="#chuyen-my"] .tileText::before{background-image:url(../brand/nghe/kham-trai.svg)}
-.tile:not([href="#van-phuc"]):not([href="#bat-trang"]):not([href="#can-kiem"]):not([href="#non-chuong"]):not([href="#chuyen-my"]) .tileText::before{display:none}
+.tile:not([href="#van-phuc"]):not([href="#bat-trang"]):not([href="#chang-son"]):not([href="#non-chuong"]):not([href="#chuyen-my"]) .tileText::before{display:none}

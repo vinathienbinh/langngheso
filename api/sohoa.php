@@ -9,7 +9,7 @@ require __DIR__ . '/lib.php';
 const SH_LANG = [
     'VP' => ['Làng lụa Vạn Phúc', 'Dệt lụa'],
     'BT' => ['Làng gốm Bát Tràng', 'Gốm sứ'],
-    'TT' => ['Làng mộc Cần Kiệm', 'Mộc'],
+    'TT' => ['Làng mộc Chàng Sơn', 'Mộc'],
     'NC' => ['Làng nón Chuông', 'Làm nón lá'],
     'CM' => ['Làng khảm trai Chuyên Mỹ', 'Khảm trai'],
 ];

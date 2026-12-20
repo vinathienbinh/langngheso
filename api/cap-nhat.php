@@ -9,7 +9,7 @@
 ini_set('display_errors', '0');
 require __DIR__ . '/lib.php';
 
-const CN_LANG = ['VP' => 'Lụa Vạn Phúc', 'BT' => 'Gốm Bát Tràng', 'TT' => 'Mộc Cần Kiệm', 'NC' => 'Nón Chuông', 'CM' => 'Khảm trai Chuyên Mỹ'];
+const CN_LANG = ['VP' => 'Lụa Vạn Phúc', 'BT' => 'Gốm Bát Tràng', 'TT' => 'Mộc Chàng Sơn', 'NC' => 'Nón Chuông', 'CM' => 'Khảm trai Chuyên Mỹ'];
 // Trường của hộ được phép đề xuất sửa => [nhãn, độ dài tối đa]
 const CN_HO = [
     'ten_co_so' => ['Tên cơ sở', 200], 'san_pham_chinh' => ['Sản phẩm chính', 3000], 'chung_nhan' => ['Chứng nhận', 300],

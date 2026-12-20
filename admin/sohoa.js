@@ -3,7 +3,7 @@
   'use strict';
   var api, token = '', rows = [];
   var $ = function (id) { return document.getElementById(id); };
-  var LANG = { VP: 'Vạn Phúc', BT: 'Bát Tràng', TT: 'Cần Kiệm', NC: 'Nón Chuông', CM: 'Chuyên Mỹ' };
+  var LANG = { VP: 'Vạn Phúc', BT: 'Bát Tràng', TT: 'Chàng Sơn', NC: 'Nón Chuông', CM: 'Chuyên Mỹ' };
   var TT = { moi: 'Mới', cap_nhat: 'Cập nhật', tu_choi: 'Từ chối (chỉ lưu mã)', loi: 'Có lỗi' };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function msg(t, err) { var m = $('shmsg'); m.textContent = t || ''; m.className = err ? 'error' : ''; }
