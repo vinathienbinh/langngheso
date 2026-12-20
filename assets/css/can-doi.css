@@ -71,3 +71,12 @@ small,.note{font-size:14.5px}
   .steps{gap:16px 12px}
   .hero input[type=search],.hero input{font-size:15px}
 }
+
+/* Thanh menu: 13 mục vừa một hàng trên laptop 1280px; màn hẹp hơn thì xuống hai hàng */
+@media (min-width:981px) and (max-width:1440px){
+  header.top .w{max-width:none}
+  #menu a{padding:8px 5px;font-size:13.5px}
+}
+@media (min-width:981px) and (max-width:1279px){
+  #menu{flex-wrap:wrap;justify-content:flex-end;row-gap:0}
+}
