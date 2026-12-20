@@ -96,3 +96,14 @@ header nav.menu6 a.survey-link:hover{background:#8f2a23;color:#fff}
   header nav.menu6>a{padding:12px 8px;font-size:17px}
   header nav.menu6 a.survey-link{margin:8px 0 0;text-align:center}
 }
+
+/* Nút Đăng nhập nhỏ ở góc phải đầu trang (không tính vào 6 mục menu) */
+header.top .dang-nhap{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font:500 14px/1 var(--sans);color:var(--lam);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px 8px 10px;white-space:nowrap;background:#fff}
+header.top .dang-nhap:hover{border-color:var(--lam)}
+header.top .dang-nhap:focus-visible{outline:3px solid #c9a24e;outline-offset:2px}
+header.top .dang-nhap svg{width:16px;height:16px;flex:none}
+@media (max-width:980px){
+  header.top .dang-nhap{order:2;margin-left:auto;padding:8px 10px}
+  header.top .menu-btn{order:3;margin-left:8px}
+}
+@media (max-width:420px){header.top .dang-nhap span{display:none}}
