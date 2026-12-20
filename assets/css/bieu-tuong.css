@@ -1,5 +1,5 @@
 /* Làng Nghề Số • Dải cam kết và biểu tượng 5 nghề */
-section.camket{padding:0;background:var(--celadon);border-top:1px solid var(--celadon2);border-bottom:1px solid var(--celadon2)}
+section.camket{padding:0!important;background:var(--celadon);border-top:1px solid var(--celadon2);border-bottom:1px solid var(--celadon2)}
 .camket ul{list-style:none;margin:0 auto;padding:22px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1180px}
 .camket li{display:flex;gap:14px;align-items:flex-start}
 .camket img{flex:none;width:48px;height:48px}
