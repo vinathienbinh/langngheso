@@ -6,6 +6,7 @@
     TT: ['Mộc Cần Kiệm', 'moc', 'can-kiem'], NC: ['Nón Chuông', 'non-la', 'non-chuong'],
     CM: ['Khảm trai Chuyên Mỹ', 'kham-trai', 'chuyen-my']
   };
+  var NN = window.LNS_NN, T = NN.T;
   var box = document.getElementById('hs');
   var ma = (new URLSearchParams(location.search).get('ma') || '').toUpperCase().trim();
 
@@ -16,26 +17,26 @@
     if (typeof qrcode !== 'function') return;
     var q = qrcode(0, 'Q'); q.addData(link); q.make();
     noi.innerHTML = q.createSvgTag({ cellSize: co, margin: 2, scalable: true });
-    var s = noi.querySelector('svg'); if (s) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Mã QR dẫn tới hồ sơ này'); }
+    var s = noi.querySelector('svg'); if (s) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', T('qr-aria')); }
   }
 
-  if (!/^(VP|BT|TT|NC|CM)-\d{3}$/.test(ma)) { thongBao('Mã hộ không đúng. Mã hộ có dạng VP-001.'); return; }
+  if (!/^(VP|BT|TT|NC|CM)-\d{3}$/.test(ma)) { thongBao(T('ma-sai')); return; }
 
   fetch('../api/sohoa.php?a=public', { credentials: 'same-origin' })
     .then(function (r) { return r.json(); })
     .then(function (j) {
       var h = ((j && j.ho) || []).filter(function (x) { return x.ma_ho === ma; })[0];
-      if (!h) { thongBao('Không có hồ sơ công khai cho mã ' + ma + '. Có thể hộ chưa đồng ý công khai, hoặc đã rút đồng ý.'); return; }
-      var L = LANG[h.ma_lang] || [h.ma_lang, '', ''];
+      if (!h) { thongBao(T('khong-co', ma)); return; }
+      var L = (LANG[h.ma_lang] || [h.ma_lang, '', '']).slice(); L[0] = NN.tenLang(h.ma_lang);
       var link = location.origin + location.pathname + '?ma=' + encodeURIComponent(ma);
-      document.title = (h.ten_co_so || 'Hộ ' + ma) + ' – ' + L[0] + ' – Làng Nghề Số';
+      document.title = (h.ten_co_so || T('ho') + ' ' + ma) + ' – ' + L[0] + (NN.nn === 'en' ? ' – Lang Nghe So' : ' – Làng Nghề Số');
       box.textContent = '';
 
       var dau = el('header', 'hs-dau');
       if (L[1]) { var i = el('img'); i.src = '../assets/brand/nghe/' + L[1] + '.svg'; i.alt = ''; i.width = 56; i.height = 56; dau.appendChild(i); }
       var t = el('div');
       t.appendChild(el('p', 'dl-lang-ten', L[0]));
-      t.appendChild(el('h1', null, h.ten_co_so || ('Hộ ' + ma)));
+      t.appendChild(el('h1', null, h.ten_co_so || (T('ho') + ' ' + ma)));
       dau.appendChild(t);
       box.appendChild(dau);
 
@@ -43,22 +44,22 @@
       var tt = el('section', 'hs-tt');
       var dl = el('dl');
       function dong(nhan, giaTri) { if (!giaTri) return; dl.appendChild(el('dt', null, nhan)); var dd = el('dd'); if (typeof giaTri === 'string') dd.textContent = giaTri; else dd.appendChild(giaTri); dl.appendChild(dd); }
-      dong('Sản phẩm chính', h.san_pham_chinh);
-      dong('Chứng nhận', h.chung_nhan);
-      if (h.dien_thoai) { var a = el('a', null, h.dien_thoai); a.href = 'tel:' + String(h.dien_thoai).replace(/[^\d+]/g, ''); dong('Điện thoại', a); }
+      dong(T('san-pham'), h.san_pham_chinh);
+      dong(T('chung-nhan'), h.chung_nhan);
+      if (h.dien_thoai) { var a = el('a', null, h.dien_thoai); a.href = 'tel:' + String(h.dien_thoai).replace(/[^\d+]/g, ''); dong(T('dien-thoai'), a); }
       var w = webAnToan(h.website);
-      if (w) { var b = el('a', null, new URL(w).hostname); b.href = w; b.rel = 'nofollow noopener'; b.target = '_blank'; dong('Trang web', b); }
-      dong('Mã hộ', ma);
+      if (w) { var b = el('a', null, new URL(w).hostname); b.href = w; b.rel = 'nofollow noopener'; b.target = '_blank'; dong(T('trang-web'), b); }
+      dong(T('ma-ho'), ma);
       tt.appendChild(dl);
-      var ls = el('p', 'hs-ls'); var al = el('a', null, 'Đọc lịch sử làng ' + L[0]); al.href = '../lich-su-lang-nghe/#' + L[2]; ls.appendChild(al); tt.appendChild(ls);
-      tt.appendChild(el('p', 'hs-nguon', 'Thông tin do hộ cung cấp qua phiếu khảo sát của Làng Nghề Số, và hộ đã đồng ý công khai. Làng Nghề Số không bán hàng, không bảo chứng giao dịch.'));
+      var ls = el('p', 'hs-ls'); var al = el('a', null, T('lich-su', L[0])); al.href = '../lich-su-lang-nghe/#' + L[2]; ls.appendChild(al); tt.appendChild(ls);
+      tt.appendChild(el('p', 'hs-nguon', T('nguon-ho')));
       luoi.appendChild(tt);
 
       var qr = el('section', 'hs-qr');
-      qr.appendChild(el('h2', null, 'Mã QR truy xuất'));
-      qr.appendChild(el('p', null, 'Dán lên sản phẩm hoặc bao bì. Khách quét mã sẽ mở đúng trang này.'));
+      qr.appendChild(el('h2', null, T('qr-h')));
+      qr.appendChild(el('p', null, T('qr-p')));
       var o = el('div', 'hs-qr-o'); veQR(o, link, 6); qr.appendChild(o);
-      var nut = el('button', 'btn', 'In tem QR'); nut.type = 'button';
+      var nut = el('button', 'btn', T('in-tem')); nut.type = 'button';
       nut.addEventListener('click', function () { window.print(); });
       qr.appendChild(nut);
       luoi.appendChild(qr);
@@ -70,12 +71,12 @@
       for (var k = 0; k < 12; k++) {
         var tem = mau.content.cloneNode(true);
         veQR(tem.querySelector('.tem-qr'), link, 3);
-        tem.querySelector('.tem-ten').textContent = h.ten_co_so || ('Hộ ' + ma);
-        tem.querySelector('.tem-lang').textContent = L[0];
+        tem.querySelector('.tem-ten').textContent = h.ten_co_so || (T('ho') + ' ' + ma);
+        tem.querySelector('.tem-lang').textContent = (LANG[h.ma_lang] || [L[0]])[0];
         tem.querySelector('.tem-ma').textContent = 'Mã hộ ' + ma + ' · langngheso.top';
         trang.appendChild(tem);
       }
       document.body.appendChild(trang);
     })
-    .catch(function () { thongBao('Không tải được hồ sơ. Tải lại trang sau ít phút.'); });
+    .catch(function () { thongBao(T('loi-tai')); });
 })();
