@@ -214,7 +214,12 @@ function sh_public($db) {
     foreach ($ho as &$h) { if ((int)$h['c22'] !== 1) $h['dien_thoai'] = ''; unset($h['c22']); }
     $nn = $db->query("SELECT n.ma_ho,n.ho_ten,n.danh_hieu,n.ky_thuat FROM nghe_nhan n JOIN (" . SH_DY . ") d ON d.ma_ho=n.ma_ho
         WHERE n.dong_y_cong_khai=1 AND d.c19=1 AND d.c21=1 AND d.ngay_rut IS NULL")->fetchAll();
-    send_json(['ok' => true, 'lang' => $lang, 'ho' => $ho, 'nghe_nhan' => $nn, 'thong_ke' => sh_stats($db)]);
+    // Làng có dưới 5 hộ thì chỉ công bố số hộ, không công bố chỉ số khác (tránh suy ra được từng hộ).
+    $tk = array_map(function ($r) {
+        if ($r['so_ho_khao_sat'] >= 5) return $r + ['du_so_ho' => true];
+        return ['ma_lang' => $r['ma_lang'], 'so_ho_khao_sat' => $r['so_ho_khao_sat'], 'du_so_ho' => false];
+    }, sh_stats($db));
+    send_json(['ok' => true, 'lang' => $lang, 'ho' => $ho, 'nghe_nhan' => $nn, 'thong_ke' => $tk]);
 }
 
 // Số tổng hợp theo làng (nhiệm vụ 10): không có tên, điện thoại, địa chỉ hay doanh thu từng hộ.
