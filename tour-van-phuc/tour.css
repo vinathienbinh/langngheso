@@ -13,6 +13,7 @@ a{color:var(--lam)}
 .pnlm-load-box{display:none!important}
 header{position:absolute;z-index:6;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(#1f3b73d9,#1f3b7300);pointer-events:none}
 header img{height:34px;width:auto}
+header a{pointer-events:auto;display:flex}
 header button{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:22px;background:var(--giay);color:var(--lam);font-weight:600}
 .nut-canh{position:absolute;z-index:4;right:12px;bottom:12px;display:flex;gap:8px}
 .nut-canh button{width:44px;height:44px;border-radius:50%;background:#1f3b73e0;color:#fff;font-size:22px;line-height:1;display:grid;place-items:center}
