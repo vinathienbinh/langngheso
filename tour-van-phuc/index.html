@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tour online làng lụa Vạn Phúc</title>
+<meta name="description" content="Tham quan online làng lụa Vạn Phúc, Hà Đông, Hà Nội: cổng làng, phố lụa, xưởng dệt, nhà lưu niệm Bác Hồ. Thuyết minh Việt – Anh, chỉ đường Google Maps.">
+<meta property="og:title" content="Tour online làng lụa Vạn Phúc">
+<meta property="og:image" content="https://langngheso.top/tour-van-phuc/anh/ct-cong.jpg">
+<link rel="icon" href="../assets/brand/favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="phong.css">
+<link rel="stylesheet" href="pannellum.css">
+<link rel="stylesheet" href="tour.css?v=1">
+</head>
+<body>
+<main>
+  <section class="nhin" aria-label="Ảnh toàn cảnh">
+    <div id="canh"></div>
+    <div id="cho-anh" hidden></div>
+    <header>
+      <a href="../"><img src="logo.svg" alt="Làng Nghề Số, về trang chủ" width="164" height="34"></a>
+      <button id="doi-tieng" type="button">English</button>
+    </header>
+    <div class="nut-canh">
+      <button id="nhac" type="button" aria-pressed="false"></button>
+      <button id="gan" type="button">+</button>
+      <button id="xa" type="button">−</button>
+      <button id="toan-man" type="button"></button>
+    </div>
+    <div id="chi-tiet" role="dialog" aria-modal="false" aria-labelledby="ct-ten" hidden>
+      <button id="dong" type="button">×</button>
+      <img id="ct-anh" alt="">
+      <div><h2 id="ct-ten"></h2><p id="ct-loi"></p><p id="ct-nguon" class="nguon"></p></div>
+    </div>
+    <div id="bia">
+      <h1 id="bia-ten"></h1>
+      <p id="bia-loi"></p>
+      <button id="bat-dau" type="button" class="chinh"></button>
+    </div>
+  </section>
+  <nav id="tuyen"></nav>
+  <article id="bai" aria-live="polite"></article>
+</main>
+<audio id="tieng-nhac" src="nhac-nen.mp3" loop preload="none"></audio>
+<script src="pannellum.js"></script>
+<script src="noi-dung.js?v=1"></script>
+<script src="tour.js?v=1"></script>
+</body>
+</html>

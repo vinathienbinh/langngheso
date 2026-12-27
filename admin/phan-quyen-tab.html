@@ -1,0 +1,50 @@
+<div class="tab" id="t-phanquyen" hidden>
+  <div class="vh"><h1>Phân quyền cập nhật theo làng</h1></div>
+  <p class="shlead">Cấp quyền cho người của từng làng (ví dụ chủ tịch làng nghề) tự đề xuất cập nhật dữ liệu làng mình. Họ chỉ thấy làng mình, không thấy doanh thu, địa chỉ hay số điện thoại hộ chưa đồng ý. Mọi sửa đổi chờ anh duyệt ở đây. Chỉ cấp quyền sau khi người đó đã ký cam kết bảo mật dữ liệu.</p>
+  <p id="pqmsg" role="status"></p>
+  <div class="card">
+    <h2>Chờ duyệt <span id="pqdem"></span></h2>
+    <div id="pqcho"></div>
+    <div class="shact" id="pqnut" hidden>
+      <button class="btn" id="pqduyet">Duyệt các mục đã chọn</button>
+      <button class="btn o" id="pqtuchoi">Không duyệt các mục đã chọn</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Cấp quyền cho người mới</h2>
+    <form id="pqtao" class="pqform">
+      <label>Họ tên<input name="ho_ten" required maxlength="120"></label>
+      <label>Chức vụ<input name="chuc_vu" maxlength="120" placeholder="Chủ tịch Hiệp hội làng nghề…"></label>
+      <label>Làng<select name="ma_lang" required></select></label>
+      <label>Tên đăng nhập<input name="ten_dang_nhap" required pattern="[a-z0-9._\-]{4,32}" placeholder="vd: vanphuc.chutich"></label>
+      <label>Ngày ký cam kết bảo mật<input name="ngay_cam_ket" type="date" required></label>
+      <button class="btn" type="submit">Tạo tài khoản và lấy mã kích hoạt</button>
+    </form>
+    <div id="pqma" class="pqma" hidden></div>
+  </div>
+  <div class="card">
+    <h2>Người đang có quyền</h2>
+    <div id="pqds"></div>
+  </div>
+  <div class="card">
+    <h2>Lịch sử sửa đổi</h2>
+    <button class="btn o" id="pqlsbtn">Xem 300 thay đổi gần nhất</button>
+    <div id="pqls"></div>
+  </div>
+</div>
+<style>
+#t-phanquyen .shlead{max-width:72ch}
+#t-phanquyen #pqmsg.error{color:#a8322a}
+#t-phanquyen .shact{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#t-phanquyen .pqform{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;align-items:end}
+#t-phanquyen .pqform label{display:flex;flex-direction:column;gap:6px;font-weight:500}
+#t-phanquyen .pqform button{grid-column:1/-1;justify-self:start}
+#t-phanquyen .pqma{margin-top:16px;background:#dfe8df;border-radius:10px;padding:14px 18px}
+#t-phanquyen .pqcode{display:inline-block;font:700 24px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#1f3b73;background:#fff;border-radius:8px;padding:8px 14px;margin:4px 0}
+#t-phanquyen .pqdx{align-items:flex-start;justify-content:flex-start}
+#t-phanquyen .pqdx input{width:20px;height:20px;margin-top:4px;flex:none}
+#t-phanquyen .pqdx small{display:block;color:#55606b}
+#t-phanquyen .pqcu{margin:4px 0 0;color:#55606b;white-space:pre-line}
+#t-phanquyen .pqmoi{margin:2px 0 4px;color:#1d2329;font-weight:500;white-space:pre-line}
+@media (max-width:700px){#t-phanquyen .pqform{grid-template-columns:1fr}}
+</style>

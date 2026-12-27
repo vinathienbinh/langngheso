@@ -1,0 +1,154 @@
+/* Cân đối giao diện trang chủ (20/12/2026). Nạp SAU CÙNG trong <head>.
+   Chỉ chỉnh khoảng cách, cỡ chữ, cột; không đổi nội dung. Theo bộ nhận diện Làng Nghề Số. */
+
+/* 1. Nhịp khoảng cách đều giữa các mục */
+section{padding:clamp(56px,7vw,88px) 0}
+section.camket{padding:0!important}
+section.nguoitho{padding:clamp(56px,7vw,80px) 0!important}
+h2{margin-bottom:.4em}
+h2+.lead,h2+p{margin-top:0}
+.lead{font-size:clamp(17px,1.6vw,19px);line-height:1.6;max-width:60ch;margin-bottom:0}
+
+/* 2. Chữ phụ không quá nhỏ, không quá nhạt */
+.goals span,.benefits dd,.cols li,.join-grid p,.focus div{font-size:16px;line-height:1.6}
+.steps small{font-size:15px;line-height:1.5;color:var(--xam)}
+small,.note{font-size:14.5px}
+
+/* 3. "Một dự án vì làng nghề": cột phải không còn trống */
+.about{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,64px)}
+.about>div>p{max-width:62ch}
+.about .lead{font-size:17px;color:var(--muc);background:var(--celadon);border-radius:8px;padding:16px 20px;margin:4px 0 1.2em}
+.about aside{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--son);border-radius:0 10px 10px 0;padding:22px 24px}
+.about aside p{margin:0;font-size:16px}
+
+/* 4. Năm mục tiêu và bốn hướng hỗ trợ có biểu tượng */
+.goals{gap:0 24px;margin-top:44px}
+.goals li{padding:22px 0 0}
+.goals b{display:flex;align-items:center;gap:10px}
+.goals b::before,.cols h3::before{content:"";flex:0 0 auto;width:40px;height:40px;background:center/contain no-repeat}
+.goals li:nth-child(1) b::before,.cols>div:nth-child(1) h3::before{background-image:url(../brand/muc/luu-giu.svg)}
+.goals li:nth-child(2) b::before{background-image:url(../brand/muc/quang-ba.svg)}
+.goals li:nth-child(3) b::before,.cols>div:nth-child(2) h3::before{background-image:url(../brand/muc/ket-noi.svg)}
+.goals li:nth-child(4) b::before,.cols>div:nth-child(3) h3::before{background-image:url(../brand/muc/giao-thuong.svg)}
+.goals li:nth-child(5) b::before,.cols>div:nth-child(4) h3::before{background-image:url(../brand/muc/xuat-khau.svg)}
+.cols h3{display:flex;align-items:center;gap:10px;min-height:2.6em;font-size:20px}
+.cols>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 20px 18px}
+.cols h3{border-top:0;padding-top:16px;margin-bottom:12px}
+
+/* 5. "Ai được lợi gì": 7 ô không còn ô lẻ */
+.benefits{grid-template-columns:repeat(3,1fr)}
+.benefits div:last-child{grid-column:1/-1}
+.benefits div:last-child dd{max-width:68ch}
+
+/* 6. Hai cột so le (Đề án, Bảo vệ dữ liệu) */
+#du-lieu .two>div:last-child{background:var(--celadon);border-radius:10px;padding:22px 24px;align-self:start}
+.two{align-items:start}
+
+/* 7. Ảnh thợ: dòng ghi chú cuối chạy hết chiều ngang */
+.nguoitho .nt-cho{max-width:none}
+
+/* Laptop nhỏ, máy tính bảng */
+@media (max-width:1100px){
+  .goals{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .about{grid-template-columns:1fr}
+  .about aside{position:static}
+  .benefits{grid-template-columns:1fr 1fr}
+}
+/* Điện thoại */
+@media (max-width:600px){
+  body{font-size:16px}
+  section{padding:48px 0}
+  section.nguoitho{padding:48px 0!important}
+  .w{padding:0 18px}
+  .goals{grid-template-columns:1fr 1fr;gap:0 16px}
+  .goals li:last-child{grid-column:1/-1}
+  .goals b{font-size:20px}
+  .goals b::before{width:34px;height:34px}
+  .benefits{grid-template-columns:1fr}
+  .cols>div{padding:0 16px 14px}
+  .steps{gap:16px 12px}
+  .hero input[type=search],.hero input{font-size:15px}
+}
+
+/* Menu gọn 6 mục (anh Tùng, 20/12): Làng nghề, Số hoá, Giao thương, Về dự án có nhóm con; Liên hệ; Khảo sát */
+header nav.menu6{align-items:center;gap:2px;flex-wrap:nowrap}
+header nav.menu6>a,.menu6 .nhom-nut{font:500 15px/1 var(--sans);color:var(--muc);padding:10px 12px;border-radius:6px;text-decoration:none}
+.menu6 .nhom{position:relative}
+.menu6 .nhom-nut{background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.menu6 .nhom-nut::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.menu6 .nhom-nut[aria-expanded="true"]::after{transform:translateY(1px) rotate(225deg)}
+.menu6 .nhom-nut:hover,.menu6 .nhom-nut[aria-expanded="true"],header nav.menu6>a:hover{background:var(--celadon);color:var(--lam)}
+.menu6 .nhom-nut:focus-visible,header nav.menu6 a:focus-visible{outline:3px solid #c9a24e;outline-offset:1px}
+.menu6 .nhom-ds{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:220px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(31,59,115,.12);padding:6px;z-index:50}
+.menu6 .nhom-nut[aria-expanded="true"]+.nhom-ds{display:block}
+.menu6 .nhom-ds a{display:block;padding:10px 12px;border-radius:6px;font-size:15px;color:var(--muc);text-decoration:none;white-space:nowrap}
+.menu6 .nhom-ds a:hover{background:var(--celadon);color:var(--lam)}
+header nav.menu6 a.survey-link{color:#fff;background:var(--son);margin-left:6px;padding:10px 16px}
+header nav.menu6 a.survey-link:hover{background:#8f2a23;color:#fff}
+@media (min-width:981px){header nav.menu6 a,.menu6 .nhom-nut{font-size:15px}}
+@media (max-width:980px){
+  header nav.menu6{flex-wrap:nowrap;align-items:stretch;max-height:calc(100vh - 68px);overflow:auto}
+  .menu6 .nhom-nut{width:100%;justify-content:space-between;padding:12px 8px;font-size:17px}
+  .menu6 .nhom-ds{position:static;box-shadow:none;border:0;border-left:2px solid var(--celadon2);border-radius:0;margin:0 0 6px 10px;padding:0 0 0 6px;min-width:0}
+  .menu6 .nhom-ds a{white-space:normal;font-size:16px}
+  header nav.menu6>a{padding:12px 8px;font-size:17px}
+  header nav.menu6 a.survey-link{margin:8px 0 0;text-align:center}
+}
+
+/* Nút Đăng nhập nhỏ ở góc phải đầu trang (không tính vào 6 mục menu) */
+header.top .dang-nhap{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font:500 14px/1 var(--sans);color:var(--lam);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px 8px 10px;white-space:nowrap;background:#fff}
+header.top .dang-nhap:hover{border-color:var(--lam)}
+header.top .dang-nhap:focus-visible{outline:3px solid #c9a24e;outline-offset:2px}
+header.top .dang-nhap svg{width:16px;height:16px;flex:none}
+@media (max-width:980px){
+  header.top .dang-nhap{order:2;margin-left:auto;padding:8px 10px}
+  header.top .menu-btn{order:3;margin-left:8px}
+}
+/* Điện thoại (đến 600px, gồm iPhone Pro Max ~440px): Đăng nhập chỉ còn biểu tượng, chữ Menu không xuống dòng */
+@media (max-width:600px){
+  header.top .dang-nhap{padding:0;width:42px;height:42px;justify-content:center}
+  header.top .dang-nhap span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  header.top .dang-nhap svg{width:18px;height:18px}
+  header.top .menu-btn{white-space:nowrap;flex:none}
+  header.top .logo{min-width:0}
+  .hero .credit{padding-right:64px}
+}
+
+/* Đợt cân đối 3 (20/12): nhịp khoảng cách đều, lưới 5 ô không để trống, điện thoại gọn hơn */
+main section:not(#lang-nghe):not(.camket),main #lang-nghe{padding-block:clamp(48px,6vw,80px)}
+main section.nguoitho{padding:clamp(48px,6vw,80px) 0!important}
+/* Danh mục 5 làng: máy tính 3 + 2 ô lấp đủ hàng */
+@media (min-width:981px){
+  #cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #cards>.tile{grid-column:span 2}
+  #cards>.tile:nth-child(3n+1):nth-last-child(2),#cards>.tile:nth-child(3n+2):last-child{grid-column:span 3}
+  #cards>.tile:nth-child(3n+1):nth-last-child(2) .art,#cards>.tile:nth-child(3n+2):last-child .art{aspect-ratio:2.9/1}
+  #cards>.tile:nth-child(3n+1):last-child{grid-column:3/5}
+}
+/* Máy tính bảng: 2 cột, ô lẻ cuối trải hết hàng */
+@media (min-width:601px) and (max-width:980px){
+  #cards>.tile:nth-child(odd):last-child{grid-column:1/-1}
+  #cards>.tile:nth-child(odd):last-child .art{aspect-ratio:3.2/1}
+}
+@media (max-width:600px){
+  main section:not(#lang-nghe):not(.camket),main #lang-nghe,main section.nguoitho{padding-block:44px!important}
+  /* Ảnh người thợ: ảnh lớn trên, 4 ảnh nhỏ 2 cột */
+  .nguoitho .nt-grid{grid-template-columns:1fr 1fr!important;gap:14px 12px}
+  .nguoitho .nt-lon{grid-column:1/-1}
+  .nguoitho figure:not(.nt-lon) img{height:auto;flex:none;aspect-ratio:4/3}
+  .nguoitho figcaption{font-size:12.5px}
+  .nguoitho figure:not(.nt-lon) figcaption b{display:block}
+  /* Thẻ làng nằm ngang: ảnh trái, chữ phải */
+  #cards{gap:12px}
+  #cards .tile{flex-direction:row;align-items:stretch;min-height:132px}
+  #cards .tile .art{flex:0 0 38%;aspect-ratio:auto;height:auto}
+  #cards .tile .art img{width:100%;height:100%;object-fit:cover}
+  #cards .tile .tileText{padding:12px 14px;min-width:0}
+  #cards .tile .tileText::before{width:32px;height:32px}
+  #cards .tile h3{font-size:22px;margin:2px 0}
+  /* Định hướng: vuốt ngang thay vì 4 khối dài */
+  .cols{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-18px;padding:0 18px 8px;scroll-padding:0 18px}
+  .cols>div{flex:0 0 84%;scroll-snap-align:start}
+}

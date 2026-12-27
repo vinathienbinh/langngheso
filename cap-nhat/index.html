@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng nhập cập nhật dữ liệu làng – Làng Nghề Số</title>
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1f3b73">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/cap-nhat.css?v=1">
+</head>
+<body>
+<header class="top"><div class="w"><a class="logo" href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1f3b73"/><path d="M14 11.5c1.2 2.4 2.6 3.5 4.5 3.5h27c1.9 0 3.3-1.1 4.5-3.5v4c-1 2-2.6 3-4.5 3H18.5c-1.9 0-3.5-1-4.5-3z" fill="#f6f8f4"/><path d="M19 21h26c2.2 5.4 6 8.2 12.5 8.3-2.6 3-5.8 4.2-9.5 4.2H16c-3.7 0-6.9-1.2-9.5-4.2C13 29.2 16.8 26.4 19 21z" fill="#f6f8f4"/><rect x="18.5" y="38" width="7" height="7" rx="1" fill="#c9a24e"/><rect x="28.5" y="38" width="7" height="7" rx="1" fill="#c9a24e"/><rect x="38.5" y="38" width="7" height="7" rx="1" fill="#c9a24e"/><rect x="23.5" y="47.5" width="7" height="7" rx="1" fill="#a8322a"/><rect x="33.5" y="47.5" width="7" height="7" rx="1" fill="#a8322a"/></svg>Làng Nghề Số</a></div></header>
+<main class="w cn">
+  <p id="cn-msg" role="status" aria-live="polite"></p>
+
+  <section id="v-dang-nhap" class="cn-o" hidden>
+    <h1>Đăng nhập</h1>
+    <p class="cn-phu">Dành cho người được cấp quyền cập nhật dữ liệu làng nghề.</p>
+    <form id="f-dang-nhap">
+      <label>Tên đăng nhập<input name="ten_dang_nhap" autocomplete="username" required></label>
+      <label>Mật khẩu<input name="mat_khau" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Đăng nhập</button>
+    </form>
+    <p class="cn-phu"><button type="button" class="cn-lien" id="sang-kich-hoat">Lần đầu đăng nhập? Kích hoạt bằng mã được cấp</button></p>
+    <p class="cn-phu">Quản trị viên dự án: <a href="../admin/">đăng nhập trang quản trị</a>.</p>
+  </section>
+
+  <section id="v-kich-hoat" class="cn-o" hidden>
+    <h1>Kích hoạt tài khoản</h1>
+    <p class="cn-phu">Nhập tên đăng nhập và mã kích hoạt quản trị viên đưa cho anh/chị (mã dùng một lần, hạn 7 ngày), rồi tự đặt mật khẩu.</p>
+    <form id="f-kich-hoat">
+      <label>Tên đăng nhập<input name="ten_dang_nhap" autocomplete="username" required></label>
+      <label>Mã kích hoạt<input name="ma" autocomplete="one-time-code" required placeholder="XXXX-XXXX-XXXX"></label>
+      <label>Mật khẩu mới (ít nhất 10 ký tự)<input name="mat_khau" type="password" autocomplete="new-password" minlength="10" required></label>
+      <label>Nhập lại mật khẩu<input name="mat_khau_2" type="password" autocomplete="new-password" minlength="10" required></label>
+      <div class="cn-quy-tac">
+        <h2>Quy tắc bảo mật dữ liệu</h2>
+        <ul>
+          <li>Chỉ dùng dữ liệu để cập nhật hồ sơ làng nghề, không sao chép, chụp màn hình hay gửi cho người khác.</li>
+          <li>Không đưa thông tin mà hộ chưa đồng ý công khai. Mọi sửa đổi chờ quản trị viên duyệt.</li>
+          <li>Số liệu của làng phải ghi nguồn: văn bản, báo cáo của cơ quan nhà nước hoặc đợt khảo sát có đồng ý.</li>
+          <li>Không chia sẻ mật khẩu. Thấy dấu hiệu lộ mật khẩu thì báo ngay quản trị viên.</li>
+        </ul>
+        <p>Căn cứ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và cam kết bảo mật anh/chị đã ký với dự án.</p>
+        <label class="cn-chon"><input type="checkbox" name="dong_y_quy_tac" required> Tôi đã đọc và đồng ý các quy tắc trên.</label>
+      </div>
+      <button class="btn" type="submit">Kích hoạt</button>
+    </form>
+    <p class="cn-phu"><button type="button" class="cn-lien" id="sang-dang-nhap">Đã có mật khẩu? Đăng nhập</button></p>
+  </section>
+
+  <section id="v-lam-viec" hidden>
+    <header class="cn-dau">
+      <div><p class="cn-lang" id="cn-ten-lang"></p><h1 id="cn-xin-chao"></h1></div>
+      <button class="btn o" type="button" id="dang-xuat">Đăng xuất</button>
+    </header>
+    <p class="cn-phu">Sửa xong bấm "Gửi đề xuất". Quản trị viên duyệt rồi thay đổi mới hiện trên web. Doanh thu, địa chỉ và số điện thoại của hộ chưa đồng ý không hiện ở đây.</p>
+    <div class="cn-the">
+      <h2>Thông tin chung của làng</h2>
+      <form id="f-lang"></form>
+    </div>
+    <div class="cn-the">
+      <h2>Hộ, cơ sở đã đồng ý tham gia</h2>
+      <div id="ds-ho"></div>
+    </div>
+    <div class="cn-the">
+      <h2>Đề xuất của tôi</h2>
+      <div id="ds-de-xuat"></div>
+    </div>
+  </section>
+</main>
+<script src="../assets/js/cap-nhat.js?v=1"></script>
+</body>
+</html>

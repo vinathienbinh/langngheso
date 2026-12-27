@@ -1,0 +1,42 @@
+<div class="tab" id="t-sohoa" hidden>
+  <div class="vh"><h1>Dữ liệu số hoá hộ nghề</h1></div>
+  <p class="shlead">Nhiệm vụ 28, 21, 10: kho dữ liệu từ phiếu khảo sát. Trang web chỉ hiện tên cơ sở, sản phẩm khi hộ chọn Có ở câu 21, và số điện thoại khi chọn Có ở câu 22. Doanh thu không bao giờ công khai.</p>
+  <p id="shmsg" role="status"></p>
+  <div class="card" id="shsetup" hidden>
+    <h2>Tạo kho dữ liệu</h2>
+    <p>Tạo 6 bảng: làng nghề, hộ/cơ sở, nghệ nhân, sản phẩm, tư liệu, đồng ý. Không động tới hồ sơ 5 làng và phần du lịch đang chạy.</p>
+    <button class="btn" id="shinstall">Tạo 6 bảng</button>
+  </div>
+  <div id="shbody" hidden>
+    <div class="card">
+      <h2>Nhập kết quả khảo sát</h2>
+      <p>Trong Google Sheets kết quả khảo sát: Tệp → Tải xuống → Giá trị được phân tách bằng dấu phẩy (.csv). Chọn file đó ở đây. Hệ thống cho xem trước, chưa nhập gì cho tới khi anh bấm Nhập.</p>
+      <label class="btn o">Chọn file CSV<input type="file" id="shfile" accept=".csv,text/csv" hidden></label>
+      <div id="shpreview" hidden>
+        <p id="shsum"></p>
+        <div id="shtablewrap" class="shwrap"></div>
+        <div class="shact"><button class="btn" id="shcommit">Nhập các dòng đã chọn</button><button class="btn o" id="shcancel">Huỷ</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Hộ đã có trong kho</h2>
+      <p id="shdem"></p>
+      <div id="shlist"></div>
+    </div>
+    <div class="card">
+      <h2>Số liệu tổng hợp gửi Viện (nhiệm vụ 10)</h2>
+      <p>File CSV theo làng: số hộ khảo sát, lao động, hộ xuất khẩu, hộ có OCOP, hộ bán online. Không có tên, điện thoại hay doanh thu từng hộ.</p>
+      <button class="btn o" id="shexport">Tải số liệu tổng hợp</button>
+    </div>
+  </div>
+</div>
+<style>
+#t-sohoa .shlead{max-width:70ch}
+#t-sohoa .shwrap{overflow-x:auto;margin:12px 0}
+#t-sohoa .shtable{border-collapse:collapse;font-size:14px;min-width:720px}
+#t-sohoa .shtable th,#t-sohoa .shtable td{border-bottom:1px solid #dfe3dc;padding:6px 8px;text-align:left;vertical-align:top}
+#t-sohoa .shtable tr.loi td{color:#a8322a}
+#t-sohoa .shtable tr.tu_choi td{color:#666}
+#t-sohoa .shact{display:flex;gap:10px;flex-wrap:wrap}
+#t-sohoa #shmsg.error{color:#a8322a}
+</style>
